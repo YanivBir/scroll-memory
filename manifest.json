@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Scroll Memory",
+  "version": "1.0",
+  "description": "Remembers scroll position per chat for Claude and ChatGPT",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scroll-memory@local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://claude.ai/*",
+    "*://chatgpt.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://claude.ai/*", "*://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
